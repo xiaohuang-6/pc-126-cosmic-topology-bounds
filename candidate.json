@@ -1,0 +1,93 @@
+{
+  "problem_id": "PC-000126",
+  "problem_title": "Global topology of comoving space",
+  "claim": "partial result",
+  "problem_status": "open",
+  "scoped_checker_run": false,
+  "summary": "Self-contained theorems on flat orientable 3-manifold (E1-E6) matched-circle geometry and observer blind spots (Theorem 1), exact cubic T^3 harmonic covariance, O_h selection rules, Poisson Bessel bound, and spectral mismatch audit (Theorem 2), exact CSS statistic identities, SO(3)/O 3-to-1 covering theorem, Galactic-cut eligibility formula, and N0=128 order-statistic tail coverage (Theorem 3), plus lossless archive and full audit of all 8 bundled solve.cpp simulation shards (1,024 H0 + 1,024 H1 realizations) documenting 6 bugs/discrepancies/limitations.",
+  "theorems": [
+    {
+      "id": "Theorem 1",
+      "name": "Matched-circle screw geometry, E1-E6 blind-spot bounds, and cubic T^3 shell multiplicity",
+      "screw_distance_formula": "d_g(x0)^2 = L_g^2 + 4 sin^2(theta_g/2) rho_perp(x0, A_g)^2",
+      "sharp_Lmin_over_DLSS": {
+        "E1": "1",
+        "E2": "1/2",
+        "E3": "1/4",
+        "E4": "1/3",
+        "E5": "1/6",
+        "E6": "1/2"
+      },
+      "min_Lperp_over_Rstar_at_Lz_2Rstar": {
+        "E2_exact": "sqrt(6)",
+        "E2_interval": [2.44948974, 2.44948975],
+        "E2_fblind_at_2sqrt3": [0.21460183, 0.21460184],
+        "E3_exact": "3*sqrt(6)/2",
+        "E3_interval": [3.67423461, 3.67423462],
+        "E4_exact": "sqrt(32/3)",
+        "E4_interval": [3.26598632, 3.26598633],
+        "E5_exact": "sqrt(137 + 24*sqrt(15))/3",
+        "E5_interval": [5.05471837, 5.05471838]
+      },
+      "t3_pairs_by_alpha_deg": {"25": 3, "40": 3, "45": 3, "46": 9, "55": 13},
+      "acos_inv_sqrt3_deg": [54.7356103172, 54.7356103173],
+      "cos_10_deg": [0.9848077530, 0.9848077531],
+      "acos_0p97_deg": [14.0698677475, 14.0698677476]
+    },
+    {
+      "id": "Theorem 2",
+      "name": "Cubic T^3 harmonic covariance, O_h selection rules, Poisson Bessel bound, and spectral mismatch",
+      "selection_rules": ["l + l' even", "m == m' (mod 4)", "real-valued covariance"],
+      "shell_S1_Eg_T2g": {"Eg": "15/(4*pi)", "T2g": "0", "M_20_40": "15*sqrt(5)/(16*pi)"},
+      "shell_S2_Eg_T2g": {"Eg": "15/(8*pi)", "T2g": "15/(4*pi)", "M_20_40": "-75*sqrt(5)/(64*pi)"},
+      "poisson_bessel_bound": "|j_l(x)| <= x^l / (2l+1)!!",
+      "t3_half_space_modes_nkmax12": 3576,
+      "parseval_max_rel_err": 2.96e-16,
+      "cmb_lrms_l128": 49.679,
+      "t3_lrms_by_alpha": {"25": 10.365, "30": 10.848, "35": 11.469, "40": 12.266}
+    },
+    {
+      "id": "Theorem 3",
+      "name": "CSS identities, SO(3)/O 3-to-1 covering, Galactic-cut formula, and order-statistic uncertainty",
+      "css_attenuation_regime_A": {"exact": "300/409", "interval": [0.7334963325, 0.7334963326]},
+      "css_attenuation_regime_B": {"exact": "50/109", "interval": [0.4587155963, 0.4587155964]},
+      "so3_mod_O_covering_ratio": 3,
+      "galactic_cut_only_eligible_of_98304": {"25": 27577, "30": 35464, "35": 40868, "40": 50264},
+      "actual_eligible_of_98304": {"25": 21972, "30": 28693, "35": 34305, "40": 41046},
+      "p99_tail_coverage_n128": {
+        "P_X127_gt_q99": [0.72374833, 0.72374834],
+        "P_X126_gt_q99": [0.36657445, 0.36657446],
+        "P_X125_gt_q99": [0.13747808, 0.13747809]
+      },
+      "haar_P_lt_5deg": [0.00084583, 0.00084584]
+    }
+  ],
+  "bundled_simulation_audit": {
+    "solve_cpp_sha256": "f478c7bbfd5035be4c66a6a6571a186eccecb40def64f600503f32fb3ea028cb",
+    "num_shards": 8,
+    "total_raw_bytes": 49730,
+    "total_gz_bytes": 24150,
+    "total_h0_realizations": 1024,
+    "total_h1_realizations": 1024,
+    "total_orientation_evals": 64520192,
+    "actual_f_sky": 0.6849826168,
+    "gal_only_f_sky": [0.7411809548, 0.7411809549],
+    "max_stat_err": 5.00e-09,
+    "findings": [
+      "Mask doc mismatch: comments/README claimed f_sky ~0.78/~0.72 and ~250 holes; code uses 180 holes giving f_sky=0.6849826168",
+      "Severe spectral mismatch: T^3 SW synthesis (n_kmax=12, l_rms=10.4-12.3) vs cmb_cl (lmax=128, l_rms=49.7)",
+      "3-to-1 covering redundancy of S^2_+ x [0, pi/2) over SO(3)/O",
+      "Unweighted equirectangular normalize_map plus uncentered nearest-pixel CSS statistic",
+      "Coarse N0=128 p99 tail calibration causing task 7 power@0.01 drop to 0.2266 despite monotonic AUC (0.9017 > 0.8865)",
+      "Synthetic surrogate only: no Planck 2015 SMICA/UT78 data, no twisted/curved manifolds, no polarization or 3D LSS"
+    ]
+  },
+  "verification": {
+    "script": "verify.sh",
+    "flint_dps": 80,
+    "tamper_tests_passed": 13,
+    "tamper_tests_total": 13,
+    "expected_output": "check_output.txt"
+  },
+  "open_gap": "Whether comoving spatial slices of our Universe are simply or multiply connected (including real Planck SMICA/UT78 circle searches, off-diagonal CMB polarization correlations, and 3D density/21-cm topology searches across E1-E6 and non-flat manifolds) remains open."
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "PC-000126",
+  "compression": "gzip level 9, empty header filename, mtime=0 (deterministic)",
+  "num_shards": 8,
+  "total_raw_bytes": 49730,
+  "total_gz_bytes": 24150,
+  "solve_cpp": {
+    "file": "solve.cpp",
+    "bytes": 30142,
+    "sha256": "f478c7bbfd5035be4c66a6a6571a186eccecb40def64f600503f32fb3ea028cb"
+  },
+  "shards": [
+    {
+      "file": "data/results_0.json.gz",
+      "raw_name": "results_0.json",
+      "raw_bytes": 6218,
+      "raw_sha256": "1859dec5620afcb552030f984fd10b617ca1e5837a9453abad9ad59828d69728",
+      "gz_bytes": 3027,
+      "gz_sha256": "aee67582f6675c3b7f65e3c6b57252a51aea0813cd5fd474236a557ac910988f"
+    },
+    {
+      "file": "data/results_1.json.gz",
+      "raw_name": "results_1.json",
+      "raw_bytes": 6208,
+      "raw_sha256": "d78ed8d652ca4a80f471ee00d3791d18c65474109eb3f81288c6bf962bd36b75",
+      "gz_bytes": 3002,
+      "gz_sha256": "3938ae507d2b74e6c1008677aae17cb5741d77288d1f5ec43fb5894ff358ce72"
+    },
+    {
+      "file": "data/results_2.json.gz",
+      "raw_name": "results_2.json",
+      "raw_bytes": 6228,
+      "raw_sha256": "c9c68a6af218c6677dc7aa0bc9e596f76f21044880d153de944ca4734ec4c604",
+      "gz_bytes": 3030,
+      "gz_sha256": "e5e5f7f63b7b1228c59cff715074e6d83952f623e78c9fadbe89c02878f2ebab"
+    },
+    {
+      "file": "data/results_3.json.gz",
+      "raw_name": "results_3.json",
+      "raw_bytes": 6212,
+      "raw_sha256": "3d025eeeb0f3488aaca9a2c2123c8af0700f6aa092aea91d69e7e50390a25ee7",
+      "gz_bytes": 3007,
+      "gz_sha256": "1ee84504cda4d2b334cd32b138c51c74d4153f116adf609c1a637c0ebe27f95d"
+    },
+    {
+      "file": "data/results_4.json.gz",
+      "raw_name": "results_4.json",
+      "raw_bytes": 6219,
+      "raw_sha256": "9deb9aab92fd853f4ddb9d0a0a181c0d2e20eca5fed5def1b9b84c92968c5bbc",
+      "gz_bytes": 3015,
+      "gz_sha256": "a5a97a3e1abfc57aa61905c215154e2ea81ee21c30aa25f2826815d08103ceeb"
+    },
+    {
+      "file": "data/results_5.json.gz",
+      "raw_name": "results_5.json",
+      "raw_bytes": 6215,
+      "raw_sha256": "dfbd0ab87603baad3f8bff39ac06353054264248d71c04780cf34c35b58fee90",
+      "gz_bytes": 3009,
+      "gz_sha256": "2c95fb000622e9bc08f925721f0cddc8e92d3af6ea9518d89eb8fcea365d38de"
+    },
+    {
+      "file": "data/results_6.json.gz",
+      "raw_name": "results_6.json",
+      "raw_bytes": 6214,
+      "raw_sha256": "23e67321771012901e21a0ede13941ea88f3e7c42adf6bfa920dc9bea5db9f41",
+      "gz_bytes": 3038,
+      "gz_sha256": "9cc7d9e188922776c577a66c4d935989aff5f762d3d06bfa7acf2ec3033fc43a"
+    },
+    {
+      "file": "data/results_7.json.gz",
+      "raw_name": "results_7.json",
+      "raw_bytes": 6216,
+      "raw_sha256": "be78f5f878b497871fa45c96023bf64a0cab68baed759dfacc4279df0f4302db",
+      "gz_bytes": 3022,
+      "gz_sha256": "3d69470833f94a2d67ff53bed80bfbaf81440ace10665bf602042ab7ee16d0ed"
+    }
+  ]
+}
